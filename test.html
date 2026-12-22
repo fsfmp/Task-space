@@ -81,6 +81,51 @@ body.dark{color-scheme:dark;background:#111a28;color:#edf2fa}body.dark #app{back
 .overlay{position:absolute;z-index:12;inset:0;background:#17203355;display:none;align-items:center;justify-content:center;padding:18px}.overlay.show{display:flex}.dialog{width:min(360px,100%);background:#fff;border-radius:18px;padding:16px;box-shadow:0 12px 40px #0002}.dialog h2{font-size:17px;margin:0 0 12px}.dialog input{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;margin:5px 0;font-size:14px;outline:none}.dialog-actions{display:flex;gap:8px;margin-top:10px}.dialog-actions button:first-child{flex:1;background:#202b3c;color:white;border-color:#202b3c}
 #toast{position:absolute;z-index:15;left:50%;bottom:22px;transform:translateX(-50%);background:#202b3c;color:#fff;padding:9px 13px;border-radius:20px;font-size:12px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}#toast.show{opacity:1}
 @media(min-width:650px){#app{max-width:560px;height:min(780px,94dvh);margin:3dvh auto;border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 50px #17203312}body{background:#edf1f6}}
+
+/* Material layer: priority controls hue; theme only changes shape and surface treatment. */
+.sphere.high{--p-hi:#ffaaa0;--p-mid:#e64b53;--p-lo:#8f2638;background:none!important}
+.sphere.medium{--p-hi:#fff1a8;--p-mid:#e8b83f;--p-lo:#98601d;background:none!important}
+.sphere.low{--p-hi:#a7f2c0;--p-mid:#35ad75;--p-lo:#145b48;background:none!important}
+.sphere .surface{position:absolute;inset:0;z-index:1;border-radius:inherit;background:radial-gradient(ellipse at 29% 20%,var(--p-hi),var(--p-mid) 55%,var(--p-lo) 100%);box-shadow:inset -9px -12px 20px #0002,inset 5px 6px 12px #fff5;pointer-events:none}
+.sphere .surface:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.sphere .task-label{z-index:5}
+.sphere.theme-winter .surface{background:radial-gradient(circle at 30% 23%,var(--p-hi),var(--p-mid) 60%,var(--p-lo));}
+.sphere.theme-winter.variant-1{clip-path:polygon(50% 0,60% 31%,91% 9%,69% 41%,100% 50%,69% 59%,91% 91%,59% 69%,50% 100%,41% 69%,9% 91%,31% 59%,0 50%,31% 41%,9% 9%,41% 31%);border:0}
+.sphere.theme-winter.variant-1:before{display:none}
+.sphere.theme-winter.variant-1 .surface:after{inset:17%;border:2px solid #fff9;border-radius:50%;box-shadow:0 0 0 7px #ffffff18}
+.sphere.theme-winter.variant-2:after{content:"";position:absolute;z-index:3;inset:12%;border:2px solid #ffffff8a;border-radius:50%;pointer-events:none}
+.sphere.theme-winter.variant-3:before{content:"";position:absolute;z-index:3;top:-7px;left:36%;width:28%;height:12px;border-radius:5px;background:linear-gradient(90deg,#c5cbd4,#fff,#a6aeb9)}
+.sphere.theme-winter.variant-3 .surface:after{background:repeating-linear-gradient(45deg,transparent 0 9px,#ffffff40 10px 12px)}
+.sphere.theme-halloween{border-radius:46% 46% 43% 43%/48% 48% 42% 42%}
+.sphere.theme-halloween .surface{background:radial-gradient(ellipse at 30% 20%,var(--p-hi),var(--p-mid) 58%,var(--p-lo));}
+.sphere.theme-halloween .surface:after{inset:0 22%;border-left:5px solid #542b1c55;border-right:5px solid #542b1c55;border-radius:45%;box-shadow:-12px 0 0 -7px #542b1c44,12px 0 0 -7px #542b1c44}
+.sphere.theme-halloween:before{height:17px;top:-8px;background:linear-gradient(90deg,#294b2b,#8bb15b,#294b2b);transform:rotate(-8deg)}
+.sphere.theme-space .surface{background:radial-gradient(circle at 30% 22%,var(--p-hi),var(--p-mid) 58%,var(--p-lo));}
+.sphere.theme-space.variant-1:before{transform:rotate(22deg);height:22%;border-width:5px}
+.sphere.theme-space.variant-2:before{transform:rotate(-48deg);height:36%;border-width:3px}
+.sphere.theme-space.variant-3:before{display:none}
+.sphere.theme-space .surface:after{background:radial-gradient(circle at 27% 28%,#fff9 0 2px,transparent 3px),radial-gradient(circle at 69% 63%,#0003 0 5px,transparent 6px),radial-gradient(circle at 38% 75%,#fff4 0 3px,transparent 4px)}
+.sphere.theme-spring{clip-path:none;border-radius:50%}
+.sphere.theme-spring .surface{clip-path:polygon(50% 0,61% 22%,78% 6%,79% 28%,100% 39%,82% 55%,96% 76%,72% 77%,50% 100%,29% 78%,5% 84%,18% 58%,0 40%,21% 28%,20% 7%,39% 22%);border-radius:0}
+.sphere.theme-spring .surface:after{inset:32%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6b8,var(--p-hi) 70%,#a86c1a);box-shadow:0 0 0 3px #ffffff55}
+.sphere.theme-easter{border-radius:48% 48% 45% 45%/60% 60% 40% 40%;transform:translate(-50%,-50%) scaleX(.82)}
+.sphere.theme-easter .surface:after{background:repeating-linear-gradient(0deg,transparent 0 10px,#ffffff99 11px 14px,transparent 15px 22px);opacity:.85}
+.sphere.theme-easter.variant-2 .surface:after{background:repeating-linear-gradient(45deg,transparent 0 9px,#ffffffa0 10px 13px,transparent 14px 23px)}
+.sphere.theme-easter.variant-3 .surface:after{background:radial-gradient(circle at 25% 30%,#fff 0 4px,transparent 5px),radial-gradient(circle at 68% 58%,#fff 0 5px,transparent 6px),radial-gradient(circle at 40% 78%,#fff 0 3px,transparent 4px),radial-gradient(circle at 75% 22%,#fff9 0 3px,transparent 4px)}
+.sphere.theme-minecraft{border-radius:4px;clip-path:polygon(0 10%,88% 0,100% 12%,100% 90%,12% 100%,0 88%)}
+.sphere.theme-minecraft .surface{border-radius:0;background-color:var(--p-mid);background-image:linear-gradient(90deg,#ffffff22 50%,transparent 50%),linear-gradient(#00000018 50%,transparent 50%),radial-gradient(circle at 30% 20%,var(--p-hi),var(--p-mid) 65%,var(--p-lo));background-size:18px 18px,18px 18px,100% 100%}
+.sphere.theme-minecraft.variant-2 .surface{background-image:repeating-linear-gradient(0deg,#00000020 0 5px,transparent 5px 13px),repeating-linear-gradient(90deg,#ffffff24 0 8px,transparent 8px 17px),linear-gradient(135deg,var(--p-hi),var(--p-mid) 60%,var(--p-lo))}
+.sphere.theme-minecraft.variant-3 .surface{background-image:linear-gradient(135deg,#ffffff30 25%,transparent 25% 50%,#00000022 50% 75%,transparent 75%),linear-gradient(135deg,var(--p-hi),var(--p-mid) 60%,var(--p-lo));background-size:16px 16px,100% 100%}
+.sphere.theme-medicine{width:116px;height:62px;border-radius:999px;transform:translate(-50%,-50%) rotate(-12deg)}
+.sphere.theme-medicine.variant-2{width:100px;height:58px;transform:translate(-50%,-50%) rotate(90deg)}
+.sphere.theme-medicine.variant-3{width:106px;height:56px;transform:translate(-50%,-50%) rotate(-32deg)}
+.sphere.theme-medicine .surface{background:linear-gradient(90deg,var(--p-hi),var(--p-mid) 49%,var(--p-lo) 50%,var(--p-hi) 51%,var(--p-mid));border:1px solid #ffffffaa}
+.sphere.theme-medicine .surface:after{left:50%;right:auto;width:2px;background:#ffffffa0}
+.sphere.theme-ocean .surface:after{inset:13%;border:2px solid #ffffff55;border-radius:50%;box-shadow:0 0 0 7px #ffffff18}
+.sphere.theme-cyber .surface:after{inset:12%;border:2px solid #ffffff80;clip-path:inherit}
+.sphere.theme-forest .surface:after{inset:14%;border:2px solid #ffffff55;border-radius:8% 65% 8% 65%}
+.sphere.theme-flame .surface:after{inset:20%;border-radius:50% 50% 48% 48%;background:radial-gradient(ellipse at 50% 80%,#fff8,transparent 65%)}
+
 </style>
 <style>#previewTag{position:fixed;z-index:9999;top:8px;left:50%;transform:translateX(-50%);padding:5px 10px;border-radius:999px;background:#20242b;color:#fff;font-size:10px;font-weight:800;letter-spacing:.08em;opacity:.78;pointer-events:none}</style></head>
 <body><div id="previewTag">ТЕСТОВАЯ СБОРКА · ОБНОВЛЁННЫЕ ТЕМЫ</div>
@@ -113,7 +158,7 @@ function hideMenu(){$('#menu').classList.remove('show');menuId=null}
 function hidePanel(){selected=null;$('#panel').classList.remove('show');world.querySelectorAll('.mini').forEach(m=>{m.classList.remove('visible');m.style.opacity='0'});setTimeout(()=>world.querySelectorAll('.mini').forEach(m=>m.remove()),430)}
 function showMinis(t){world.querySelectorAll('.mini').forEach(m=>m.remove());const r=rect();t.subs.forEach((s,i)=>{const a=2*Math.PI*i/Math.max(1,t.subs.length)-Math.PI/2,cx=r.width*t.x/100,cy=r.height*t.y/100,m=document.createElement('div');m.className='mini';m.textContent=s.length>12?s.slice(0,11)+'…':s;m.style.background=priorityColor(t.priority||'medium');m.style.left=cx+'px';m.style.top=cy+'px';world.append(m);requestAnimationFrame(()=>requestAnimationFrame(()=>{m.style.left=cx+Math.cos(a)*78+'px';m.style.top=cy+Math.sin(a)*78+'px';m.classList.add('visible')}))})}
 function showSubs(t){selected=t.id;$('#panelTitle').textContent=t.name;$('#subs').innerHTML='';(t.subs.length?t.subs:['Пока нет подзадач']).forEach(s=>{const d=document.createElement('div');d.className='sub';d.textContent='• '+s;$('#subs').append(d)});$('#panel').classList.add('show');showMinis(t)}
-function render(){world.querySelectorAll('.sphere').forEach(e=>e.remove());tasks.forEach(t=>{if(!t.priority)t.priority='medium';const e=document.createElement('div');e.className='sphere '+t.priority+' theme-'+shapeTheme+' variant-'+(Math.abs(Number(t.id)||1)%4)+(shapeTheme==='space'&&((t.id*7)%3===0)?' no-ring':'');e.dataset.id=t.id;e.style.left=t.x+'%';e.style.top=t.y+'%';const label=document.createElement('span');label.className='task-label';label.textContent=t.name;e.append(label);world.append(e)});if(selected!==null){const t=tasks.find(t=>t.id===selected);if(t)showMinis(t)}}
+function render(){world.querySelectorAll('.sphere').forEach(e=>e.remove());tasks.forEach(t=>{if(!t.priority)t.priority='medium';const variant=(Math.abs(Number(t.id)||1)%4)+1;const e=document.createElement('div');e.className='sphere '+t.priority+' theme-'+shapeTheme+' variant-'+variant+(shapeTheme==='space'&&((t.id*7)%3===0)?' no-ring':'');e.dataset.id=t.id;e.dataset.variant=variant;e.style.left=t.x+'%';e.style.top=t.y+'%';const surface=document.createElement('span');surface.className='surface';const label=document.createElement('span');label.className='task-label';label.textContent=t.name;e.append(surface,label);world.append(e)});if(selected!==null){const t=tasks.find(t=>t.id===selected);if(t)showMinis(t)}}
 function openMenu(items,x,y,id=null){const m=$('#menu');m.innerHTML='';items.forEach(([label,action,color])=>{const b=document.createElement('button');b.textContent=label;b.dataset.action=action;if(color)b.style.color=color;m.append(b)});m.style.left=clamp(x,8,rect().width-250)+'px';m.style.top=clamp(y,70,rect().height-70)+'px';m.classList.add('show');menuId=id}
 function edit(t){editing=t?.id??null;$('#editorTitle').textContent=t?'Изменить задачу':'Новая задача';$('#taskName').value=t?.name||'';$('#taskSubs').value=t?.subs.join(', ')||'';$('#taskPriority').value=t?.priority||'medium';$('#editor').classList.add('show');$('#taskName').focus()}
 function addTask(){const r=rect(),p=toWorld(r.width/2,r.height/2);tasks.push({id:nextId++,name:'Новая задача',x:p.x/r.width*100,y:p.y/r.height*100,priority:'medium',subs:[]});persist();render();edit(tasks[tasks.length-1])}
