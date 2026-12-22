@@ -168,7 +168,31 @@ body.dark{color-scheme:dark;background:#111a28;color:#edf2fa}body.dark #app{back
 body.dark .settings-task-head{background:#202b3b;color:#edf2fa}
 
 </style>
-<style>#previewTag{position:fixed;z-index:9999;top:8px;left:50%;transform:translateX(-50%);padding:5px 10px;border-radius:999px;background:#20242b;color:#fff;font-size:10px;font-weight:800;letter-spacing:.08em;opacity:.78;pointer-events:none}</style></head>
+<style>#previewTag{position:fixed;z-index:9999;top:8px;left:50%;transform:translateX(-50%);padding:5px 10px;border-radius:999px;background:#20242b;color:#fff;font-size:10px;font-weight:800;letter-spacing:.08em;opacity:.78;pointer-events:none}
+/* Subtasks reuse the selected sphere geometry/material, at a compact scale. */
+.mini.sphere{width:45px;height:45px;padding:3px;font-size:8px;line-height:1.05;border-width:1px;box-shadow:inset -5px -6px 10px #0003,inset 3px 3px 6px #fff5,0 4px 10px #17203335;overflow:visible}
+.mini.sphere .surface{inset:0}
+.mini.sphere .task-label{font-size:8px;line-height:1.05;overflow-wrap:anywhere;padding:2px}
+.mini.sphere.theme-medicine{width:52px;height:30px;transform:translate(-50%,-50%) rotate(-12deg) scale(.08)}
+.mini.sphere.theme-medicine.variant-2{width:48px;height:29px;transform:translate(-50%,-50%) rotate(90deg) scale(.08)}
+.mini.sphere.theme-medicine.variant-3{width:50px;height:28px;transform:translate(-50%,-50%) rotate(-32deg) scale(.08)}
+.mini.sphere.theme-easter{transform:translate(-50%,-50%) scaleX(.82) scale(.08)}
+.mini.sphere.theme-forest{transform:translate(-50%,-50%) rotate(-12deg) scale(.08)}
+.mini.sphere.theme-flame{clip-path:polygon(50% 0,67% 24%,91% 12%,88% 48%,100% 68%,80% 94%,50% 100%,20% 94%,0 68%,12% 48%,9% 12%,33% 24%)}
+.mini.sphere.theme-winter:before{top:-4px;height:7px}
+.mini.sphere.theme-halloween:before{top:-4px;height:10px}
+.mini.sphere.theme-space:before{border-width:3px}
+.mini.sphere.theme-spring .surface{clip-path:polygon(50% 0,61% 22%,78% 6%,79% 28%,100% 39%,82% 55%,96% 76%,72% 77%,50% 100%,29% 78%,5% 84%,18% 58%,0 40%,21% 28%,20% 7%,39% 22%)}
+.mini.sphere.theme-spring .surface:after{inset:32%}
+.mini.sphere.theme-easter .surface:after{background:repeating-linear-gradient(0deg,transparent 0 6px,#ffffffaa 7px 9px,transparent 10px 14px)}
+.mini.sphere.theme-minecraft .surface{background-size:10px 10px,10px 10px,100% 100%}
+.mini.sphere.theme-medicine .surface:after{left:50%;width:1px}
+.mini.sphere.high .task-label,.mini.sphere.low .task-label{color:#fff;text-shadow:0 1px 2px #172033,0 0 3px #172033;-webkit-text-stroke:.2px #172033}
+.mini.sphere.medium .task-label{color:#2c200b;text-shadow:0 1px 1px #fff9;-webkit-text-stroke:.15px #fff9}
+.sphere.high .task-label,.sphere.low .task-label{color:#fff;text-shadow:0 1px 3px #172033,0 0 4px #172033;-webkit-text-stroke:.25px #172033}
+.sphere.medium .task-label{color:#2b1d08;text-shadow:0 1px 2px #fff9;-webkit-text-stroke:.2px #fff9}
+.sphere.completed .task-label,.mini.completed .task-label{color:#f8fafc;text-shadow:0 1px 3px #111;-webkit-text-stroke:.2px #111}
+</style></head>
 <body><div id="previewTag">ТЕСТОВАЯ СБОРКА · ОБНОВЛЁННЫЕ ТЕМЫ</div>
 <div id="app">
 <header><div class="brand">Task Space</div><div class="head-actions"><button id="zoomInBtn" aria-label="Приблизить">＋</button><button id="zoomOutBtn" aria-label="Отдалить">−</button><button id="homeBtn" aria-label="В центр">◉</button><button id="themeBtn" aria-label="Настройки">⚙</button></div></header>
@@ -197,7 +221,7 @@ function apply(){world.style.transform=`translate(${ox}px,${oy}px) scale(${scale
 function toWorld(x,y){return{x:(x-ox)/scale,y:(y-oy)/scale}}
 function hideMenu(){$('#menu').classList.remove('show');menuId=null}
 function hidePanel(){selected=null;$('#panel').classList.remove('show');world.querySelectorAll('.mini').forEach(m=>{m.classList.remove('visible');m.style.opacity='0'});setTimeout(()=>world.querySelectorAll('.mini').forEach(m=>m.remove()),430)}
-function showMinis(t){world.querySelectorAll('.mini').forEach(m=>m.remove());const r=rect();t.subs.forEach((s,i)=>{const a=2*Math.PI*i/Math.max(1,t.subs.length)-Math.PI/2,cx=r.width*t.x/100,cy=r.height*t.y/100,m=document.createElement('div');m.className='mini'+((t.done||t.subDone?.[i])?' completed':'');m.textContent=s.length>12?s.slice(0,11)+'…':s;m.style.background=priorityColor(t.priority||'medium');m.style.left=cx+'px';m.style.top=cy+'px';world.append(m);requestAnimationFrame(()=>requestAnimationFrame(()=>{m.style.left=cx+Math.cos(a)*78+'px';m.style.top=cy+Math.sin(a)*78+'px';m.classList.add('visible')}))})}
+function showMinis(t){world.querySelectorAll('.mini').forEach(m=>m.remove());const r=rect();t.subs.forEach((s,i)=>{const a=2*Math.PI*i/Math.max(1,t.subs.length)-Math.PI/2,cx=r.width*t.x/100,cy=r.height*t.y/100,variant=(Math.abs(Number(t.id)||1)+i)%4+1,m=document.createElement('div');m.className='sphere mini '+(t.priority||'medium')+((t.done||t.subDone?.[i])?' completed':'')+' theme-'+shapeTheme+' variant-'+variant+(shapeTheme==='space'&&((t.id*7+i)%3===0)?' no-ring':'');m.textContent='';const surface=document.createElement('span');surface.className='surface';const label=document.createElement('span');label.className='task-label';label.textContent=s.length>14?s.slice(0,13)+'…':s;m.append(surface,label);m.style.left=cx+'px';m.style.top=cy+'px';world.append(m);requestAnimationFrame(()=>requestAnimationFrame(()=>{m.style.left=cx+Math.cos(a)*78+'px';m.style.top=cy+Math.sin(a)*78+'px';m.classList.add('visible')}))})}
 function showSubs(t){selected=t.id;$('#panelTitle').textContent=t.name;$('#subs').innerHTML='';(t.subs.length?t.subs:['Пока нет подзадач']).forEach((s,i)=>{const d=document.createElement('div');d.className='sub'+(t.subDone?.[i]?' completed':'');d.textContent='• '+s;$('#subs').append(d)});$('#panel').classList.add('show');showMinis(t)}
 function render(){world.querySelectorAll('.sphere').forEach(e=>e.remove());tasks.forEach(t=>{if(!t.priority)t.priority='medium';const variant=(Math.abs(Number(t.id)||1)%4)+1;const e=document.createElement('div');e.className='sphere '+t.priority+(t.done?' completed':'')+' theme-'+shapeTheme+' variant-'+variant+(shapeTheme==='space'&&((t.id*7)%3===0)?' no-ring':'');e.dataset.id=t.id;e.dataset.variant=variant;e.style.left=t.x+'%';e.style.top=t.y+'%';const surface=document.createElement('span');surface.className='surface';const label=document.createElement('span');label.className='task-label';label.textContent=t.name;e.append(surface,label);world.append(e)});if(selected!==null){const t=tasks.find(t=>t.id===selected);if(t)showMinis(t)}}
 function openMenu(items,x,y,id=null){const m=$('#menu');m.innerHTML='';items.forEach(([label,action,color])=>{const b=document.createElement('button');b.textContent=label;b.dataset.action=action;if(color)b.style.color=color;m.append(b)});m.style.left=clamp(x,8,rect().width-250)+'px';m.style.top=clamp(y,70,rect().height-70)+'px';m.classList.add('show');menuId=id}
